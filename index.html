@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elias Entertainment • Felices 19, Amor</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+</head>
+<body>
+
+  <div class="scanlines"></div>
+  <canvas id="confetti"></canvas>
+  <div class="balloons-layer" id="balloonsLayer"></div>
+
+  <header>
+    <div class="hud-badge">SISTEMA ACTIVO • UNIDAD DE CELEBRACIÓN 19</div>
+    <h1>FELIZ CUMPLEAÑOS AMOR<br><span>TE AMO MUCHO</span></h1>
+    <p class="subtitle">Felices 19 que cumplas muchos más</p>
+
+    <div class="cake-stage" onclick="apagarVelas()" title="Haz clic para soplar las velas">
+      <div class="candles-row">
+        <div class="candle-num">
+          <div class="flame" id="flame1"></div>
+          <div class="wick"></div>
+          <span>1</span>
+        </div>
+        <div class="candle-num">
+          <div class="flame" id="flame2"></div>
+          <div class="wick"></div>
+          <span>9</span>
+        </div>
+      </div>
+
+      <svg class="cake-svg" viewBox="0 0 320 220" fill="none" xmlns="http://w3.org">
+        <ellipse cx="160" cy="202" rx="145" ry="15" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+        <ellipse cx="160" cy="197" rx="135" ry="12" fill="#0f172a"/>
+        <rect x="65" y="75" width="190" height="115" rx="14" fill="#f8fafc" stroke="#38bdf8" stroke-width="2.5"/>
+        <ellipse cx="160" cy="75" rx="95" ry="22" fill="#ffffff" stroke="#ec4899" stroke-width="2.5"/>
+        <path d="M65 80 Q80 95 95 80 Q110 95 125 80 Q140 95 155 80 Q170 95 185 80 Q200 95 215 80 Q230 95 245 80 Q255 88 255 80" stroke="#ec4899" stroke-width="8" stroke-linecap="round"/>
+        <path d="M65 186 Q80 172 95 186 Q110 172 125 186 Q140 172 155 186 Q170 172 185 186 Q200 172 215 186 Q230 172 245 186 Q255 178 255 186" stroke="#38bdf8" stroke-width="8" stroke-linecap="round"/>
+        <line x1="115" y1="95" x2="115" y2="178" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 4"/>
+        <line x1="205" y1="95" x2="205" y2="178" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 4"/>
+        <path d="M160 102 C145 130, 134 155, 138 188" stroke="#ec4899" stroke-width="5" stroke-linecap="round"/>
+        <path d="M160 102 C175 130, 186 155, 182 188" stroke="#ec4899" stroke-width="5" stroke-linecap="round"/>
+        <path d="M160 102 C135 82, 118 100, 136 114 C146 121, 156 108, 160 102 Z" fill="#ec4899"/>
+        <path d="M160 102 C185 82, 202 100, 184 114 C174 121, 164 108, 160 102 Z" fill="#ec4899"/>
+        <circle cx="160" cy="102" r="6" fill="#38bdf8"/>
+      </svg>
+
+      <div class="wish-hint" id="wishText">⚡ TOCA LA TORTA PARA SOPLAR TUS VELAS DE 19 ⚡</div>
+    </div>
+
+    <div class="nav-candles">
+      <a href="#musica" class="candle-link">
+        <div class="mini-candle">
+          <div class="mini-flame"></div>
+          <div class="mini-body"></div>
+        </div>
+        <span>AUDIO / MÚSICA 🎵</span>
+        <small>6 pistas cargadas</small>
+      </a>
+
+      <a href="#imagenes" class="candle-link">
+        <div class="mini-candle">
+          <div class="mini-flame"></div>
+          <div class="mini-body"></div>
+        </div>
+        <span>IMÁGENES ❤️</span>
+        <small>Nuestra boda</small>
+      </a>
+
+      <a href="#carta-sec" class="candle-link">
+        <div class="mini-candle">
+          <div class="mini-flame"></div>
+          <div class="mini-body"></div>
+        </div>
+        <span>MENSAJE 💌</span>
+        <small>Transmisión de Elías</small>
+      </a>
+    </div>
+  </header>
+
+  <section id="musica">
+    <h2>ZONA DE MÚSICA 🎶</h2>
+    <p class="section-desc">Dale play a cada canción que me recuerda a ti y a nosotros.</p>
+    <div class="music-grid" id="musicGrid"></div>
+  </section>
+
+  <section id="imagenes">
+    <h2>Dibujitos juntos y vienen más ❤️💕💖</h2>
+    <p class="section-desc">Todos nuestros recuerdos juntos llenos de amor 💖</p>
+    <div class="gallery" id="galleryGrid"></div>
+  </section>
+
+  <section id="carta-sec">
+    <h2>UNA CARTA PARA TI 💌</h2>
+    <p class="section-desc">Unas palabras hechas con todo mi corazón.</p>
+    <div class="letter-box">
+      <button class="btn" id="btnCarta" onclick="abrirCarta()">ABRIR MENSAJE SECRETO 💌</button>
+      <div class="letter-content" id="carta">
+        <p><strong>Feliz cumpleaños, mi amor,</strong></p>
+        <p>Hoy celebras tus 19 años y no quería dejar pasar este día sin recordarte que eres lo más preciado que tengo en mi vida.</p>
+        <p>Todavía me maravilla pensar en cómo llegaste en el momento menos esperado, justo cuando más lo necesitaba, para iluminarlo todo. Me enamoré de ti de la forma más bonita que existe: primero conocí tu corazón, tu esencia y tu forma de ser, mucho antes de poder verte físicamente. Y cuando finalmente pude verte, supe que eras tan hermoso por fuera como ya lo eras por dentro para mí.</p>
+        <p>Aunque hoy estemos en países distintos y haya kilómetros de por medio, la verdad es que te siento aquí conmigo. Te amo tan fuerte y tan de cerca que la distancia pierde todo su peso. Amo nuestra rutina, amo que hagamos todo juntos y que cada momento compartido contigo, sin importar lo simple que sea, se vuelva mi parte favorita del día.</p>
+        <p>Gracias por estar ahí, por sostenerme, por ser mi compañía y por hacerme tan feliz. En este nuevo año de vida te deseo todo lo bueno del mundo, y mi mayor deseo es seguir a tu lado, compartiéndolo todo y acortando cada vez más esa distancia hasta tenerte frente a mí.</p>
+        <p>Feliz vuelta al sol, mi vida. Te amo más de lo que las palabras pueden explicar.</p>
+        <p><strong>Siempre solo tuyo, Elías.</strong></p>
+        <p>Quise hacer esto para mostrarte y decirte lo mucho que te amo y lo feliz que me hace verte cumplir un año más de vida 🩷💐</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>ELIAS ENTERTAINMENT Y RENTALS • HECHO CON ❤️ PARA TUS 19 AÑOS</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
